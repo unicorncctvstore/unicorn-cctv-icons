@@ -17,6 +17,7 @@
 
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
       font-family: Arial, sans-serif;
@@ -24,61 +25,125 @@
       color: #102c62;
       text-align: center;
     }
+
     header {
       background: #102c62;
       color: white;
-      padding: 28px 15px;
+      padding: 24px 15px;
     }
+
     .logo {
-      width: 130px;
-      height: 130px;
+      width: 100px;
+      height: 100px;
       object-fit: contain;
       background: white;
-      border-radius: 20px;
-      padding: 8px;
+      border-radius: 16px;
+      padding: 6px;
     }
-    h1 { margin-bottom: 8px; }
+
+    h1 { margin: 12px 0 6px; }
+
+    header p {
+      margin: 6px 0;
+      color: #f8d66d;
+      font-weight: bold;
+    }
+
     main {
-      max-width: 500px;
-      margin: 30px auto;
-      padding: 0 18px;
+      max-width: 850px;
+      margin: 24px auto;
+      padding: 0 16px;
     }
+
+    .section {
+      background: white;
+      border-radius: 12px;
+      margin: 22px 0;
+      padding: 14px;
+      box-shadow: 0 3px 12px rgba(16,44,98,0.10);
+      overflow: hidden;
+    }
+
+    .banner {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+    }
+
     .link {
       display: block;
-      margin: 14px 0;
-      padding: 16px;
+      margin: 14px 0 4px;
+      padding: 15px;
       border-radius: 9px;
       background: #123d83;
       color: white;
       text-decoration: none;
       font-weight: bold;
     }
-    .note { color: #52627a; font-size: 14px; }
+
+    .link:hover {
+      background: #0b2858;
+    }
+
+    .note {
+      color: #52627a;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    footer {
+      padding: 12px 15px 24px;
+      color: #52627a;
+      font-size: 13px;
+    }
   </style>
 </head>
+
 <body>
   <header>
     <img class="logo"
       src="https://drive.google.com/thumbnail?id=1ErDL3SjxuP2jTtgw23FQpT8pcYr01I1m&sz=w512"
       alt="Unicorn CCTV Store Logo">
+
     <h1>Unicorn CCTV Store</h1>
-    <p>Your CCTV Store</p>
+    <p>Our Vision: To Make India Safe &amp; Secure</p>
+    <p>Proudly Serving Since 2014</p>
   </header>
 
   <main>
-    <a class="link"
-      href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
-      Open Customer Website
-    </a>
+    <!-- CUSTOMER SECTION -->
+    <section class="section">
+      <img class="banner"
+        src="./customer-banner.png"
+        alt="Unicorn CCTV Store - Our Vision: To Make India Safe and Secure. Proudly Serving Since 2014">
 
-    <a class="link"
-      href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec?page=engineer">
-      Engineer Partner
-    </a>
+      <a class="link"
+        href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
+        Open Customer Website
+      </a>
+    </section>
+
+    <!-- ENGINEER SECTION -->
+    <section class="section">
+      <img class="banner"
+        src="./engineer-banner.png"
+        alt="Join Our Unicorn CCTV Store Engineer Network - Work Together. Grow Together.">
+
+      <a class="link"
+        href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec?page=engineer">
+        Join Engineer Partner Network
+      </a>
+    </section>
 
     <p class="note">
-      Welcome to Unicorn CCTV Store
+      Your Security. Our Commitment.<br>
+      Work Together. Grow Together.
     </p>
   </main>
+
+  <footer>
+    © 2014–2026 Unicorn CCTV Store
+  </footer>
 </body>
 </html>
