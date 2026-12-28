@@ -1,0 +1,16 @@
+
+{
+  "name": "Unicorn CCTV Store",
+  "short_name": "Unicorn CCTV",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#102c62",
+  "icons": [
+    {
+      "src": "https://drive.google.com/thumbnail?id=1ErDL3SjxuP2jTtgw23FQpT8pcYr01I1m&sz=w512",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
