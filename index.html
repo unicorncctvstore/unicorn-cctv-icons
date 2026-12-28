@@ -3,12 +3,13 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
   <meta name="theme-color" content="#102c62">
   <meta name="apple-mobile-web-app-title" content="Unicorn CCTV">
-  <link rel="manifest" href="./site.webmanifest">
+
   <title>Unicorn CCTV Store</title>
 
+  <!-- App Icon -->
   <link rel="icon" type="image/png"
     href="https://drive.google.com/thumbnail?id=1ErDL3SjxuP2jTtgw23FQpT8pcYr01I1m&sz=w512">
 
@@ -82,25 +83,87 @@
       font-weight: bold;
     }
 
-    .link:hover {
-      background: #0b2858;
-    }
-
-    .note {
-      color: #52627a;
-      font-size: 14px;
-      line-height: 1.6;
-    }
+    .link:hover { background: #0b2858; }
 
     footer {
       padding: 12px 15px 24px;
       color: #52627a;
       font-size: 13px;
     }
+
+    /* INSTALL APP DIALOG */
+    .install-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,.55);
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .install-box {
+      width: 100%;
+      max-width: 360px;
+      background: white;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,.25);
+    }
+
+    .install-box img {
+      width: 76px;
+      height: 76px;
+      object-fit: contain;
+      border-radius: 14px;
+      background: #f1f5fb;
+      padding: 5px;
+    }
+
+    .install-box h2 {
+      margin: 12px 0 8px;
+      color: #102c62;
+      font-size: 21px;
+    }
+
+    .install-box p {
+      color: #52627a;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .install-button {
+      width: 100%;
+      padding: 13px;
+      margin-top: 10px;
+      border: 0;
+      border-radius: 10px;
+      background: #123d83;
+      color: white;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .later-button {
+      background: #edf2f9;
+      color: #123d83;
+    }
+
+    .install-close {
+      float: right;
+      border: 0;
+      background: transparent;
+      font-size: 23px;
+      color: #64748b;
+      cursor: pointer;
+    }
   </style>
 </head>
 
 <body>
+
   <header>
     <img class="logo"
       src="https://drive.google.com/thumbnail?id=1ErDL3SjxuP2jTtgw23FQpT8pcYr01I1m&sz=w512"
@@ -112,25 +175,122 @@
   </header>
 
   <main>
-    <!-- CUSTOMER SECTION -->
-<section class="section">
-  <a target="_self" href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
-    <img class="banner"
-      src="./customer-banner.png"
-      alt="Unicorn CCTV Store - Shop Online">
-  </a>
+    <!-- CUSTOMER ONLY -->
+    <section class="section">
 
-  <a class="link"
-    href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
-    SHOP Latest CCTV Product
-  </a>
-</section>
+      <a target="_self"
+        href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
+        <img class="banner"
+          src="./customer-banner.png"
+          alt="Unicorn CCTV Store - Shop Online">
+      </a>
 
-    </p>
+      <a class="link"
+        href="https://script.google.com/macros/s/AKfycbyO__xCwmsb-tlr9dN0rblzH5dkEix2hsYaXrn4tpCI7qSgwb2WQiCzeTnNjExMgqfV/exec">
+        SHOP Latest CCTV Product
+      </a>
+
+    </section>
   </main>
 
   <footer>
     © 2014–2026 Unicorn CCTV Store
   </footer>
+
+  <!-- INSTALL DIALOG -->
+  <div class="install-overlay" id="installDialog">
+    <div class="install-box">
+
+      <button class="install-close" onclick="closeInstallDialog()">×</button>
+
+      <img
+        src="https://drive.google.com/thumbnail?id=1ErDL3SjxuP2jTtgw23FQpT8pcYr01I1m&sz=w512"
+        alt="App Icon">
+
+      <h2>Install Unicorn CCTV Store</h2>
+
+      <p>
+        Install our app on your mobile for quick access
+        to CCTV products and services.
+      </p>
+
+      <button class="install-button" id="installButton"
+        onclick="installApp()">
+        Install App
+      </button>
+
+      <button class="install-button later-button"
+        onclick="closeInstallDialog()">
+        Maybe Later
+      </button>
+
+      <p id="installHelp" style="font-size:12px"></p>
+    </div>
+  </div>
+
+  <script>
+    let deferredInstallPrompt = null;
+
+    const installDialog = document.getElementById("installDialog");
+    const installButton = document.getElementById("installButton");
+    const installHelp = document.getElementById("installHelp");
+
+    function closeInstallDialog() {
+      installDialog.style.display = "none";
+    }
+
+    function showInstallDialog() {
+      if (localStorage.getItem("unicornCustomerInstallDismissed") === "yes") {
+        return;
+      }
+
+      if (window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true) {
+        return;
+      }
+
+      installDialog.style.display = "flex";
+    }
+
+    window.addEventListener("beforeinstallprompt", function(event) {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      installButton.style.display = "block";
+      installHelp.textContent = "Add the app to your home screen.";
+      showInstallDialog();
+    });
+
+    async function installApp() {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+
+        const choice = await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+
+        if (choice.outcome === "accepted") {
+          closeInstallDialog();
+        }
+        return;
+      }
+
+      installButton.style.display = "none";
+      installHelp.textContent =
+        "iPhone: Open this page in Safari, tap Share, then Add to Home Screen. " +
+        "Android: Open the browser menu and select Install app or Add to Home Screen.";
+    }
+
+    document.querySelector(".later-button").addEventListener("click", function() {
+      localStorage.setItem("unicornCustomerInstallDismissed", "yes");
+    });
+
+    window.addEventListener("appinstalled", function() {
+      closeInstallDialog();
+    });
+
+    window.addEventListener("load", function() {
+      setTimeout(showInstallDialog, 1200);
+    });
+  </script>
+
 </body>
 </html>
